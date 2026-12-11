@@ -4,7 +4,8 @@
 var CONFIG = {
   whatsapp: "905302024027",
   line: "https://line.me/ti/p/rafettokaya",
-  email: "rafetkaya2003@gmail.com"
+  /* Web3Forms erişim anahtarı: başvurular anahtarın alındığı e-postaya gider */
+  formKey: "0662d64e-9c4a-4573-9986-13092f7cb415"
 };
 var LINE_QR_IMAGE = "assets/line-qr.png";
 
@@ -123,16 +124,16 @@ setup("line", CONFIG.line, "LINE QR kodu, bağlantı eklenince burada görünece
     }
 
     var payload = {
-      _subject: "Yeni randevu talebi: " + ad + " (" + tarihTr + " " + saat + " JST)",
-      _template: "table",
-      _captcha: "false",
-      _honey: document.getElementById("hp").value,
+      access_key: CONFIG.formKey,
+      subject: "Yeni randevu talebi: " + ad + " (" + tarihTr + " " + saat + " JST)",
+      from_name: "Japonya Destek sitesi",
+      botcheck: !!document.getElementById("hp").value,
       "Ad": ad, "İletişim": iletisim, "Konu": konu, "Tarih": tarihTr, "Saat": saatTr, "Not": note || "-"
     };
     sendBtn.disabled = true;
     var oldLabel = sendBtn.textContent;
     sendBtn.textContent = "Gönderiliyor…";
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.email), {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(payload)
