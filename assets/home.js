@@ -4,7 +4,7 @@
 var CONFIG = {
   whatsapp: "905302024027",
   line: "https://line.me/ti/p/rafettokaya",
-  email: "rafetkaya2003@yahoo.com"
+  email: "rafetkaya2003@gmail.com"
 };
 var LINE_QR_IMAGE = "assets/line-qr.png";
 
