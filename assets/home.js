@@ -117,6 +117,7 @@ setup("line", CONFIG.line, "LINE QR kodu, bağlantı eklenince burada görünece
       tip.textContent = ok
         ? "En kısa sürede size dönüş yapacağız. Dilerseniz aynı mesajı WhatsApp'tan da iletebilirsiniz."
         : "Bağlantıda bir sorun oldu. Lütfen aşağıdaki WhatsApp düğmesiyle mesajı gönderin.";
+      if (ok && window.gtag) window.gtag("event", "generate_lead");
       result.hidden = false;
       try { result.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
     }
