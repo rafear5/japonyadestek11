@@ -1,0 +1,23 @@
+name: Browser preview
+on:
+  push:
+    branches: [redesign/mobile-first-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Capture and test local site
+        run: |
+          python3 -m http.server 8080 > /tmp/jd-server.log 2>&1 &
+          node tests/browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jd-browser-preview
+          path: preview/
