@@ -76,7 +76,7 @@ setup("line", CONFIG.line, "LINE QR kodu, bağlantı eklenince burada görünece
 
   try {
     var t = new Date();
-    dateEl.min = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+    dateEl.min = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(t).filter(function(p){return p.type!=="literal";}).reduce(function(a,p){a[p.type]=p.value;return a;},{}).year + "-" + new Intl.DateTimeFormat("en",{timeZone:"Asia/Tokyo",month:"2-digit"}).format(t) + "-" + new Intl.DateTimeFormat("en",{timeZone:"Asia/Tokyo",day:"2-digit"}).format(t);
   } catch (e) {}
 
   var sendBtn = document.getElementById("randevu-gonder");
