@@ -41,6 +41,18 @@ const fs=require('node:fs');
  const msg=url.searchParams.get('text')||'';
  if(!msg.includes('Osaka')||!msg.includes('Yerleşim ve yaşam')||!msg.includes('1–3 ay')) failures.push('Planner message incomplete');
  }
+ if(width===390){
+ await page.goto('http://127.0.0.1:8080/?gclid=TEST_ONLY&utm_source=google');
+ await page.evaluate(()=>{localStorage.setItem('cerez-onay','kabul')});
+ await page.reload();
+ await page.evaluate(()=>{window.__testEvents=[];window.gtag=(...args)=>window.__testEvents.push(args)});
+ const f=page.locator('#jd-plan');
+ await f.locator('[name=goal]').selectOption({label:'İş ve ticaret'});
+ await f.locator('[name=city]').selectOption({label:'Osaka'});
+ await f.locator('[name=timing]').selectOption({label:'1–3 ay'});
+ await page.route('https://wa.me/**',async route=>{const events=await page.evaluate(()=>window.__testEvents);if(!events.some(e=>e[0]==='event'&&e[1]==='whatsapp_tiklama'&&e[2]?.contact_source==='consultation_planner')) failures.push('Planner analytics event missing');await route.fulfill({status:204,body:''});});
+ await f.locator('button[type=submit]').click();
+ }
  await page.close();
  }
  } finally {await browser.close();}
