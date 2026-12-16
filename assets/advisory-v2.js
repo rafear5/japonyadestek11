@@ -1,0 +1,1 @@
+(()=>{const zones=[["jd-jst","Asia/Tokyo"],["jd-trt","Europe/Istanbul"]];function tick(){for(const [id,zone] of zones){const el=document.getElementById(id);if(el)el.textContent=new Intl.DateTimeFormat("tr-TR",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date())}}tick();setInterval(tick,15000)})();
