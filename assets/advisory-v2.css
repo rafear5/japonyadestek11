@@ -30,3 +30,6 @@ body.jd-v2{--bg:#f5f3ee;--surface:#fff;--fg:#101a26;--muted:#52606d;--line:#d9dc
 
 /* Editorial finishing: clear hierarchy and consistent interaction */
 .jd-v2 .group{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:#fff}.jd-v2 .group .more{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}.jd-v2 .group .shot{overflow:hidden}.jd-v2 .lead{max-width:70ch}.jd-v2 .jd-footer a:hover{text-decoration:underline;color:#fff}.jd-v2 .choices a:hover{color:#ff806e}.jd-v2 .hero .btn:not(.ghost):hover{background:#ff806e;border-color:#ff806e;color:#101a26}.jd-v2 .hero .btn.ghost:hover{background:#ffffff12}.jd-v2 .jd-plan-form select:focus{border-color:#ff806e}.jd-v2 .jd-founder p{line-height:1.75;max-width:48ch}.jd-v2 .jd-insight-links a:hover{background:#faf8f4}.jd-v2 .cerez button:focus-visible{outline:3px solid #902c24;outline-offset:2px}@media(prefers-reduced-motion:no-preference) and (hover:hover){.jd-v2 .group .shot img{transition:transform .35s ease}.jd-v2 .group:hover .shot img{transform:scale(1.035)}}
+
+/* Simplified service cards */
+.jd-v2 .group:before{content:none;display:none}.jd-v2 .group .shot{margin-top:0}.jd-v2 .group h3{margin-top:16px}
