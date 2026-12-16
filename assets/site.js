@@ -9,7 +9,7 @@
 
   /* ---------- Menü ---------- */
   function setMenu(open) {
-    if (!panel) return;
+    if (!panel || !btn) return;
     panel.classList.toggle("open", open);
     btn.classList.toggle("open", open);
     doc.body.classList.toggle("menu-open", open);
@@ -21,7 +21,7 @@
     doc.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && panel.classList.contains("open")) { setMenu(false); btn.focus(); }
     });
-    win.addEventListener("resize", function () { if (win.innerWidth >= 720) setMenu(false); });
+    win.addEventListener("resize", function () { if (win.getComputedStyle(btn).display === "none") setMenu(false); });
   }
 
   /* ---------- Sabit WhatsApp düğmesi ---------- */
@@ -115,7 +115,7 @@
     el.classList.add("split");
   }
 
-  var canAnimate = !reduce && "IntersectionObserver" in win;
+  var canAnimate = !doc.body.classList.contains("jd-v2") && !reduce && "IntersectionObserver" in win;
   if (canAnimate) {
     var heads = $$("h1, .promise, section > h2, .ask > h2, .cta > h2");
     heads.forEach(function (h, i) {
@@ -151,7 +151,7 @@
   }
 
   /* ---------- Sayfalar arası yumuşak geçiş ---------- */
-  if (!reduce) {
+  if (!reduce && !doc.body.classList.contains("jd-v2")) {
     doc.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
