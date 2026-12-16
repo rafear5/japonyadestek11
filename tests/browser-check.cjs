@@ -24,6 +24,23 @@ const fs=require('node:fs');
  if(!response||!response.ok()) failures.push('Page failed: '+path);
  if(width===390||width===1440) await page.screenshot({path:'preview/'+path.replace('/','')+'-'+width+'.png',fullPage:true});
  }
+ if(width===390){
+ await page.goto('http://127.0.0.1:8080/');
+ await page.locator('[data-cerez="red"]').click();
+ if(await page.evaluate(()=>localStorage.getItem('cerez-onay'))!=='red') failures.push('Consent rejection not saved');
+ if(await page.evaluate(()=>Boolean(window.__gaYuklendi))) failures.push('Analytics loaded after rejection');
+ await page.reload();
+ if(await page.locator('.cerez').count()) failures.push('Consent rejection not persisted');
+ const f=page.locator('#jd-plan');
+ await f.locator('[name=goal]').selectOption({label:'Yerleşim ve yaşam'});
+ await f.locator('[name=city]').selectOption({label:'Osaka'});
+ await f.locator('[name=timing]').selectOption({label:'1–3 ay'});
+ const request=page.waitForRequest(r=>r.url().startsWith('https://wa.me/'));
+ await f.locator('button[type=submit]').click({noWaitAfter:true});
+ const url=new URL((await request).url());
+ const msg=url.searchParams.get('text')||'';
+ if(!msg.includes('Osaka')||!msg.includes('Yerleşim ve yaşam')||!msg.includes('1–3 ay')) failures.push('Planner message incomplete');
+ }
  await page.close();
  }
  } finally {await browser.close();}
