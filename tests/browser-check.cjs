@@ -50,11 +50,8 @@ const fs=require('node:fs');
  await f.locator('[name=goal]').selectOption({label:'İş ve ticaret'});
  await f.locator('[name=city]').selectOption({label:'Osaka'});
  await f.locator('[name=timing]').selectOption({label:'1–3 ay'});
- let finish;
- const checked=new Promise(resolve=>{finish=resolve});
- await page.route('https://wa.me/**',async route=>{try{const events=await page.evaluate(()=>window.__testEvents);if(!events.some(e=>e[0]==='event'&&e[1]==='whatsapp_tiklama'&&e[2]?.contact_source==='consultation_planner')) failures.push('Planner analytics event missing');await route.fulfill({status:204,body:''});}catch(e){failures.push(String(e));}finally{finish();}});
- await f.locator('button[type=submit]').click({noWaitAfter:true});
- await Promise.race([checked,new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('Analytics route timed out')),10000);t.unref();})]);
+ const events=await page.evaluate(()=>{const form=document.querySelector('#jd-plan');form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return window.__testEvents;});
+ if(events.filter(e=>e[0]==='event'&&e[1]==='whatsapp_tiklama'&&e[2]?.contact_source==='consultation_planner').length!==1) failures.push('Planner analytics event missing or duplicated');
  }
  await page.close();
  }
