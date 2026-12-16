@@ -74,10 +74,8 @@ setup("line", CONFIG.line, "LINE QR kodu, bağlantı eklenince burada görünece
   var copyBtn = document.getElementById("randevu-kopyala");
   var waDigits = String(CONFIG.whatsapp || "").replace(/\D/g, "");
 
-  try {
-    var t = new Date();
-    dateEl.min = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(t).filter(function(p){return p.type!=="literal";}).reduce(function(a,p){a[p.type]=p.value;return a;},{}).year + "-" + new Intl.DateTimeFormat("en",{timeZone:"Asia/Tokyo",month:"2-digit"}).format(t) + "-" + new Intl.DateTimeFormat("en",{timeZone:"Asia/Tokyo",day:"2-digit"}).format(t);
-  } catch (e) {}
+  function japanToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10); }
+  dateEl.min = japanToday();
 
   var sendBtn = document.getElementById("randevu-gonder");
   var title = document.getElementById("randevu-baslik");
@@ -91,6 +89,8 @@ setup("line", CONFIG.line, "LINE QR kodu, bağlantı eklenince burada görünece
     if (!ad) { err.textContent = "Lütfen adınızı yazın."; err.hidden = false; return; }
     if (!iletisim) { err.textContent = "Size dönebilmemiz için e-posta veya WhatsApp numaranızı yazın."; err.hidden = false; return; }
     if (!tarih) { err.textContent = "Lütfen bir tarih seçin."; err.hidden = false; return; }
+    dateEl.min = japanToday();
+    if (tarih < dateEl.min || new Date(tarih + "T" + document.getElementById("saat").value + ":00+09:00").getTime() <= Date.now()) { err.textContent = "Lütfen Japonya saatine göre gelecekte bir tarih ve saat seçin."; err.hidden = false; return; }
     err.hidden = true;
     var p = tarih.split("-");
     var saat = document.getElementById("saat").value;
