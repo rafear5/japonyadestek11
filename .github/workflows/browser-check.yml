@@ -2,6 +2,9 @@ name: Browser preview
 on:
   push:
     branches: [redesign/mobile-first-v2]
+  pull_request:
+    branches: [main]
+    paths: ['blog/**', 'assets/article-v2.css', 'tests/browser-check.cjs', '.github/workflows/browser-check.yml']
   workflow_dispatch:
 permissions:
   contents: read

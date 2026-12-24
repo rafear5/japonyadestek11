@@ -24,6 +24,26 @@ const fs=require('node:fs');
  if(!response||!response.ok()) failures.push('Page failed: '+path);
  if(width===390||width===1440) await page.screenshot({path:'preview/'+path.replace('/','')+'-'+width+'.png',fullPage:true});
  }
+ if(width===390||width===1440){
+ await page.evaluate(()=>localStorage.setItem('cerez-onay','red'));
+ const articles=fs.readdirSync('blog').filter(name=>name.endsWith('.html')&&name!=='index.html');
+ for(const name of articles){
+  await page.goto('http://127.0.0.1:8080/blog/'+name);
+  const home=page.getByRole('link',{name:'Bizi Daha Yakından Tanıyın',exact:true});
+  if(await home.count()!==1){failures.push('Missing/duplicate article home CTA: '+name);continue;}
+  const info=await home.evaluate(el=>{
+   const b=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
+   return {href:el.getAttribute('href'),height:b.height,width:b.width,parentWidth:p.width,left:b.left,right:b.right,hasContact:Boolean(el.closest('.cta,.blog-cta')?.querySelector('a:not(.jd-article-home a)'))};
+  });
+  if(info.href!=='../'||!info.hasContact||info.height<44||info.left<0||info.right>width+1||(width===390&&Math.abs(info.width-info.parentWidth)>1)) failures.push('Article CTA layout/link: '+name+' at '+width+' '+JSON.stringify(info));
+  if(['intex-osaka-ticaret-fuari-rehberi.html','japonya-ev-kiralama-rehberi.html','japonyaya-tasinmadan-once-yapilmasi-gerekenler.html'].includes(name)){
+   await home.locator('xpath=../..').screenshot({path:'preview/article-'+name.replace('.html','')+'-'+width+'.png'});
+  }
+  await home.click();
+  if(new URL(page.url()).pathname!=='/') failures.push('Article CTA did not navigate home: '+name);
+ }
+ await page.evaluate(()=>localStorage.removeItem('cerez-onay'));
+ }
  if(width===390){
  await page.goto('http://127.0.0.1:8080/');
  await page.locator('[data-cerez="red"]').click();
