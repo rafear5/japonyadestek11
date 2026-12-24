@@ -10,12 +10,14 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids=set()
+        self.canonicals=[]
         self.links=[]
         self.duplicates=[]
         self.home_cta_links=[]
         self.in_home_cta=False
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag == 'link' and 'canonical' in a.get('rel','').lower().split(): self.canonicals.append(a.get('href'))
         if tag == 'div' and 'jd-article-home' in a.get('class', '').split():
             self.in_home_cta=True
         if tag == 'a' and self.in_home_cta:
@@ -89,6 +91,15 @@ for name in article_paths:
         errors.append(f'{name}: insufficient external sources')
     if not related or len(re.findall(r'href="[^"]+\.html"',related[0]))<2:
         errors.append(f'{name}: insufficient related links')
+# Sitemap locations must agree with each page's declared canonical URL.
+for loc in locations:
+    path=urlsplit(loc).path.lstrip('/')
+    f=root/path
+    if f.is_dir(): f=f/'index.html'
+    if not f.is_file():
+        errors.append(f'Sitemap target missing: {loc}'); continue
+    if pages[f.resolve()].canonicals != [loc]:
+        errors.append(f'Canonical does not match sitemap: {loc}')
 print(f'Checked {len(pages)} HTML pages; {len(errors)} issues')
 for e in errors: print(e)
 sys.exit(bool(errors))
