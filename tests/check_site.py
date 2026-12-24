@@ -2,6 +2,9 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import sys
+import re
+import json
+import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self):
@@ -44,6 +47,48 @@ for f,p in pages.items():
         if not target.exists(): errors.append(f'{f.relative_to(root)}: missing {link}')
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             errors.append(f'{f.relative_to(root)}: missing anchor {link}')
+# Keep every article discoverable through the index and sitemap.
+article_paths={p.name for p in pages if p.parent == root / 'blog' and p.name != 'index.html'}
+index_text=(root / 'blog/index.html').read_text(encoding='utf-8')
+index_paths=re.findall(r'<article data-category="[^"]+"><a href="([^"]+\.html)"', index_text)
+if set(index_paths)!=article_paths or len(index_paths)!=len(article_paths):
+    errors.append('Blog index must list each article exactly once')
+ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+locations=[el.text for el in ET.parse(root/'sitemap.xml').findall('.//s:loc',ns)]
+blog_locations=[loc.rsplit('/',1)[-1] for loc in locations if loc.startswith('https://www.japonyadestek.com/blog/') and not loc.endswith('/index.html')]
+if set(blog_locations)!=article_paths or len(blog_locations)!=len(article_paths):
+    errors.append('Sitemap must include each article exactly once')
+if len(locations)!=len(set(locations)):
+    errors.append('Duplicate sitemap URLs')
+if f'{len(article_paths)} REHBER' not in index_text or f'{len(article_paths)} pratik rehber' not in (root/'index.html').read_text(encoding='utf-8'):
+    errors.append('Article count text does not match archive')
+new_titles=set()
+new_descriptions=set()
+for name in article_paths:
+    html=(root/'blog'/name).read_text(encoding='utf-8')
+    if '../assets/article-content.css' not in html: continue
+    canonical=f'https://www.japonyadestek.com/blog/{name}'
+    if f'<link rel="canonical" href="{canonical}">' not in html:
+        errors.append(f'{name}: wrong canonical')
+    title=re.search(r'<title>(.*?)</title>',html)
+    desc=re.search(r'<meta name="description" content="([^"]+)">',html)
+    schema=re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+    if not title or not desc or not schema:
+        errors.append(f'{name}: missing article metadata'); continue
+    if title[1] in new_titles or desc[1] in new_descriptions:
+        errors.append(f'{name}: duplicate metadata')
+    new_titles.add(title[1]); new_descriptions.add(desc[1])
+    data=json.loads(schema[1])
+    if data.get('mainEntityOfPage',{}).get('@id') != canonical:
+        errors.append(f'{name}: structured-data URL mismatch')
+    if len(re.findall(r'<h1>',html))!=1 or len(re.findall(r'<details>',html))<2:
+        errors.append(f'{name}: missing article heading or FAQ')
+    sources=re.search(r'<section class="blog-sources">.*?</section>',html,re.S)
+    related=re.search(r'<section class="blog-related">.*?</section>',html,re.S)
+    if not sources or len(re.findall(r'href="https://',sources[0]))<2:
+        errors.append(f'{name}: insufficient external sources')
+    if not related or len(re.findall(r'href="[^"]+\.html"',related[0]))<2:
+        errors.append(f'{name}: insufficient related links')
 print(f'Checked {len(pages)} HTML pages; {len(errors)} issues')
 for e in errors: print(e)
 sys.exit(bool(errors))
