@@ -27,8 +27,24 @@ const fs=require('node:fs');
  if(width===390||width===1440){
  await page.evaluate(()=>localStorage.setItem('cerez-onay','red'));
  const articles=fs.readdirSync('blog').filter(name=>name.endsWith('.html')&&name!=='index.html');
+ await page.goto('http://127.0.0.1:8080/blog/');
+ const cards=page.locator('.insight-grid article');
+ if(await cards.count()!==articles.length) failures.push('Blog index article count mismatch');
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)) failures.push('Blog index horizontal overflow at '+width);
+ const shopping=page.locator('.insight-grid article[data-category="shopping"]');
+ await page.locator('[data-filter="shopping"]').click();
+ if(await page.locator('.insight-grid article:not([hidden])').count()!==await shopping.count()) failures.push('Shopping filter mismatch');
+ await page.locator('#search').fill('Pokémon');
+ if(!await page.locator('.insight-grid a[href="japonyadan-pokemon-karti-almak.html"]').isVisible()) failures.push('Blog search cannot find Pokémon article');
+ await page.locator('#search').fill('');
+ await page.locator('[data-filter="all"]').click();
+ if(await page.locator('.insight-grid article:not([hidden])').count()!==articles.length) failures.push('All filter did not restore cards');
  for(const name of articles){
   await page.goto('http://127.0.0.1:8080/blog/'+name);
+  if(await page.locator('link[href="../assets/article-content.css"]').count()){
+   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)) failures.push('New article horizontal overflow: '+name+' at '+width);
+   if(await page.locator('article h1').count()!==1) failures.push('New article headline missing: '+name);
+  }
   const home=page.getByRole('link',{name:'Bizi Daha Yakından Tanıyın',exact:true});
   if(await home.count()!==1){failures.push('Missing/duplicate article home CTA: '+name);continue;}
   const info=await home.evaluate(el=>{
@@ -36,7 +52,7 @@ const fs=require('node:fs');
    return {href:el.getAttribute('href'),height:b.height,width:b.width,parentWidth:p.width,left:b.left,right:b.right,hasContact:Boolean(el.closest('.cta,.blog-cta')?.querySelector('a:not(.jd-article-home a)'))};
   });
   if(info.href!=='../'||!info.hasContact||info.height<44||info.left<0||info.right>width+1||(width===390&&Math.abs(info.width-info.parentWidth)>1)) failures.push('Article CTA layout/link: '+name+' at '+width+' '+JSON.stringify(info));
-  if(['intex-osaka-ticaret-fuari-rehberi.html','japonya-ev-kiralama-rehberi.html','japonyaya-tasinmadan-once-yapilmasi-gerekenler.html'].includes(name)){
+  if(['intex-osaka-ticaret-fuari-rehberi.html','japonya-ev-kiralama-rehberi.html','japonyaya-tasinmadan-once-yapilmasi-gerekenler.html','japonyadan-pokemon-karti-almak.html','japonyadan-toptan-matcha-tedariki.html','japonyada-ogrenci-olarak-yasamak.html'].includes(name)){
    await home.locator('xpath=../..').screenshot({path:'preview/article-'+name.replace('.html','')+'-'+width+'.png'});
   }
   await home.click();

@@ -1,0 +1,33 @@
+.blog-page { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+    .blog-top { margin-bottom: 32px; }
+    .blog-top a, .blog-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .blog-article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 5vw, 56px); box-shadow: var(--shadow); }
+    .blog-label { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .blog-article h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.2; margin: 16px 0; }
+    .blog-intro { font-size: 18px; line-height: 1.8; color: var(--muted); margin-bottom: 32px; }
+    .blog-article h2 { font-size: clamp(22px, 3vw, 30px); margin: 42px 0 16px; line-height: 1.4; }
+    .blog-article h3 { font-size: 19px; margin: 24px 0 10px; }
+    .blog-article p, .blog-article li { line-height: 1.85; }
+    .blog-article ul, .blog-article ol { padding-left: 24px; }
+    .blog-note { background: rgba(120,100,70,.08); border-left: 4px solid var(--accent); padding: 16px 20px; margin: 24px 0; border-radius: 8px; }
+    .blog-cta { margin-top: 42px; padding: 26px; border-radius: 14px; background: #f3f0e9; border: 1px solid #e4dfd5; }
+    .blog-cta a { display: inline-block; margin: 8px 10px 0 0; padding: 12px 18px; border-radius: 8px; background: #252525; color: #fff; text-decoration: none; font-weight: 600; }
+    .blog-cta a.whatsapp { background: #167747; }
+    .blog-sources li { overflow-wrap: anywhere; }
+    .blog-faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .blog-faq summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+    .blog-footer { text-align: center; margin-top: 32px; }
+    @media (max-width: 600px) { .blog-page { padding: 24px 14px 50px; } .blog-article { padding: 24px 18px; } .blog-intro { font-size: 16px; } .blog-cta a { display:block; text-align:center; } }
+/* Shared styling for new JD Insights articles. */
+.jd-article .blog-cta h2 { color:#fff; margin:0 0 12px; }
+.jd-article .blog-cta p { color:#f5f3ee; }
+.jd-article .blog-article .blog-related a, .jd-article .blog-sources a { color:#a83c30; text-decoration:underline; text-underline-offset:.15em; }
+.jd-article .article-meta { color:#52606d; font-size:14px; margin:0 0 20px; }
+.jd-article .blog-article h2 { letter-spacing:-.02em; }
+.jd-article .blog-article p { margin:0 0 16px; }
+.jd-article .blog-article .blog-intro { margin-bottom:30px; }
+.jd-article .blog-article .blog-cta { margin-top:32px; }
+
+.jd-article .blog-article table { margin:20px 0; border-collapse:collapse; }
+.jd-article .blog-article table th,.jd-article .blog-article table td { padding:10px 14px; border-bottom:1px solid #d8d5cd; text-align:left; }
+.jd-article .blog-article table caption { text-align:left; font-weight:600; margin-bottom:8px; }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.japonyadestek.com/</loc><lastmod>2026-10-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.japonyadestek.com/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.japonyadestek.com/yerlesim-destegi/</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.japonyadestek.com/ticari-temsilcilik/</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.japonyadestek.com/emlak-arastirma/</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.japonyadestek.com/gizlilik/</loc><lastmod>2026-10-25</lastmod><priority>0.3</priority></url>
-  <url><loc>https://www.japonyadestek.com/blog/index.html</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/index.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.japonyadestek.com/blog/japonya-ev-kiralama-rehberi.html</loc><lastmod>2026-10-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.japonyadestek.com/blog/japonya-ilk-ay-masraflari.html</loc><lastmod>2026-10-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.japonyadestek.com/blog/japonya-ev-tutarken-gerekli-belgeler.html</loc><lastmod>2026-10-27</lastmod><priority>0.6</priority></url>
@@ -27,4 +27,25 @@
   <url><loc>https://www.japonyadestek.com/blog/intex-osaka-ticaret-fuari-rehberi.html</loc><lastmod>2026-10-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.japonyadestek.com/en/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://www.japonyadestek.com/ja/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyaya-tasinmadan-once-yapilmasi-gerekenler.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-pokemon-karti-almak.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-one-piece-karti-almak.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/mercari-japonya-alisveris-rehberi.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-ikinci-el-fotograf-makinesi-lens.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-turkiyeye-kargo.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-alinabilecek-20-urun.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-retro-oyun-konsolu-almak.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-ikinci-el-luks-saat-almak.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-toptan-matcha-tedariki.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-toptan-kirtasiye-tedariki.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-kozmetik-urun-tedariki.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyada-sirket-kurmadan-is-birligi.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyadan-numune-urun-temini.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonya-tedarikci-guvenilirligi-kontrolu.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyada-yerel-temsilciyle-calismak.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/osakada-yasanabilecek-semtler.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyada-uygun-fiyatli-ev-esyalari.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyada-is-bulma-internet-siteleri.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonyada-ogrenci-olarak-yasamak.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.japonyadestek.com/blog/japonya-ev-kiralama-hatalari.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
 </urlset>
